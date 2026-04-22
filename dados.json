@@ -1,0 +1,55 @@
+{
+  "categorias": [
+    {
+      "id": "web",
+      "nome": "Desenvolvimento Web",
+      "descricao": "Sites, sistemas web e aplicações",
+      "perguntas": [
+        { "id": "p1", "pergunta": "Qual o nome do projeto e objetivo principal?" },
+        { "id": "p2", "pergunta": "Público-alvo: quem usará o sistema/site?" },
+        { "id": "p3", "pergunta": "Funcionalidades essenciais necessárias" },
+        { "id": "p4", "pergunta": "Integrações com sistemas externos" },
+        { "id": "p5", "pergunta": "Requisitos de design e identidade visual" },
+        { "id": "p6", "pergunta": "Banco de dados e armazenamento" },
+        { "id": "p7", "pergunta": "Níveis de acesso e permissões de usuários" },
+        { "id": "p8", "pergunta": "Relatórios e funcionalidades administrativas" },
+        { "id": "p9", "pergunta": "Requisitos de performance e segurança" },
+        { "id": "p10", "pergunta": "Hospedagem, domínio e infraestrutura" }
+      ]
+    },
+    {
+      "id": "mobile",
+      "nome": "Aplicativos Mobile",
+      "descricao": "Apps nativos para iOS e Android",
+      "perguntas": [
+        { "id": "p1", "pergunta": "Nome do app e propósito principal" },
+        { "id": "p2", "pergunta": "Plataformas: iOS, Android ou ambas?" },
+        { "id": "p3", "pergunta": "Funcionalidades principais do app" },
+        { "id": "p4", "pergunta": "Integração com APIs e serviços externos" },
+        { "id": "p5", "pergunta": "Design: possui identidade visual ou wireframes?" },
+        { "id": "p6", "pergunta": "Recursos do dispositivo: GPS, câmera, notificações?" },
+        { "id": "p7", "pergunta": "Autenticação: login, biometria, redes sociais?" },
+        { "id": "p8", "pergunta": "Funcionamento offline ou apenas online?" },
+        { "id": "p9", "pergunta": "Publicação: quem publica na App Store/Play Store?" },
+        { "id": "p10", "pergunta": "Manutenção futura e atualizações" }
+      ]
+    },
+    {
+      "id": "ux",
+      "nome": "UX/UI Design",
+      "descricao": "Design de interface e experiência do usuário",
+      "perguntas": [
+        { "id": "p1", "pergunta": "Nome do projeto e contexto de negócio" },
+        { "id": "p2", "pergunta": "Usuários: personas e perfis principais" },
+        { "id": "p3", "pergunta": "Problema principal que o design deve resolver" },
+        { "id": "p4", "pergunta": "Existem fluxos ou jornadas já mapeadas?" },
+        { "id": "p5", "pergunta": "Referências visuais e concorrentes analisados" },
+        { "id": "p6", "pergunta": "Entregáveis esperados: wireframes, protótipos, design system?" },
+        { "id": "p7", "pergunta": "Testes com usuários: planeja fazer pesquisa de UX?" },
+        { "id": "p8", "pergunta": "Tecnologia de implementação já definida?" },
+        { "id": "p9", "pergunta": "Restrições: acessibilidade, guidelines específicas?" },
+        { "id": "p10", "pergunta": "Marca e identidade visual: possui ou precisa criar?" }
+      ]
+    }
+  ]
+}

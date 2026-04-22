@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FalarDev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="dev.jpeg" alt="Logo" class="logo">
+            <span class="site-name">FalarDev Pedidos</span>
+        </div>
+
+        <header>
+            <h1 class="main-title">FalarDev</h1>
+            <p class="subtitle">Ferramenta de Briefing Técnico para Projetos Digitais</p>
+            <p class="description">Colete requisitos de forma estruturada com checklists personalizados por categoria</p>
+        </header>
+
+        <main>
+            <!-- Seleção de Categoria -->
+            <section id="secao-categorias" class="card">
+                <h2>Selecione a Categoria do Projeto</h2>
+                <div id="lista-categorias" class="especialidades-grid">
+                    <p class="loading">Carregando categorias...</p>
+                </div>
+            </section>
+
+            <!-- Briefing com 10 perguntas (inicialmente oculto) -->
+            <section id="secao-briefing" class="card hidden">
+                <div class="briefing-header">
+                    <button id="btn-voltar" class="btn-voltar">← Voltar</button>
+                    <h2 id="titulo-categoria"></h2>
+                    <p id="descricao-categoria"></p>
+                </div>
+
+                <!-- Contexto do Cliente -->
+                <div class="contexto-cliente">
+                    <h3>📋 Contexto do Cliente</h3>
+                    <input type="text" id="nome-cliente" class="campo-input" placeholder="Nome do Cliente/Empresa">
+                    <input type="text" id="nome-projeto-input" class="campo-input" placeholder="Nome do Projeto">
+                    <textarea id="contexto-geral" class="campo-texto" placeholder="Contexto geral do projeto, objetivos principais..." rows="3"></textarea>
+                </div>
+
+                <!-- Controle de Prazos -->
+                <div class="controle-prazos">
+                    <h3>📅 Controle de Prazos</h3>
+                    <div class="prazos-grid">
+                        <div class="prazo-item">
+                            <label>Data de Início</label>
+                            <input type="date" id="data-inicio">
+                        </div>
+                        <div class="prazo-item">
+                            <label>Data de Entrega</label>
+                            <input type="date" id="data-entrega">
+                        </div>
+                    </div>
+                </div>
+
+                <form id="form-briefing">
+                    <h3>📝 Perguntas do Briefing</h3>
+                    <div id="container-perguntas">
+                        <!-- Perguntas renderizadas via JavaScript -->
+                    </div>
+
+                    <!-- Perguntas Dinâmicas Adicionadas -->
+                    <div id="perguntas-adicionais"></div>
+
+                    <button type="button" id="btn-add-pergunta" class="btn-add-pergunta">➕ Adicionar Pergunta</button>
+                    <button type="submit" class="btn-gerar">Gerar Relatório de Briefing</button>
+                </form>
+            </section>
+
+            <!-- Relatório Final (inicialmente oculto) -->
+            <section id="secao-relatorio" class="card hidden">
+                <h2>Relatório de Briefing</h2>
+
+                <!-- Cabeçalho do Relatório -->
+                <div class="relatorio-header">
+                    <div class="relatorio-info">
+                        <p><strong>Projeto:</strong> <span id="rel-projeto">-</span></p>
+                        <p><strong>Cliente:</strong> <span id="rel-cliente">-</span></p>
+                        <p><strong>Categoria:</strong> <span id="rel-categoria">-</span></p>
+                        <p><strong>Data do Briefing:</strong> <span id="rel-data">-</span></p>
+                    </div>
+                    <div class="relatorio-prazos">
+                        <p><strong>Início:</strong> <span id="rel-inicio">-</span></p>
+                        <p><strong>Entrega:</strong> <span id="rel-entrega">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Contexto -->
+                <div class="relatorio-secao">
+                    <h3>📋 Contexto do Projeto</h3>
+                    <p id="rel-contexto" class="rel-contexto-texto">-</p>
+                </div>
+
+                <!-- Respostas -->
+                <div class="relatorio-secao">
+                    <h3>📝 Respostas do Briefing</h3>
+                    <div id="rel-respostas"></div>
+                </div>
+
+                <!-- Assinaturas -->
+                <div class="relatorio-assinaturas">
+                    <h3>✍️ Assinaturas e Aprovação</h3>
+                    <div class="assinaturas-grid">
+                        <div class="assinatura-box">
+                            <p class="assinatura-titulo">Cliente - Início</p>
+                            <div class="assinatura-linha"></div>
+                            <p class="assinatura-data">Data: ____/____/________</p>
+                        </div>
+                        <div class="assinatura-box">
+                            <p class="assinatura-titulo">Desenvolvedor - Início</p>
+                            <div class="assinatura-linha"></div>
+                            <p class="assinatura-data">Data: ____/____/________</p>
+                        </div>
+                        <div class="assinatura-box">
+                            <p class="assinatura-titulo">Cliente - Entrega</p>
+                            <div class="assinatura-linha"></div>
+                            <p class="assinatura-data">Data: ____/____/________</p>
+                        </div>
+                        <div class="assinatura-box">
+                            <p class="assinatura-titulo">Desenvolvedor - Entrega</p>
+                            <div class="assinatura-linha"></div>
+                            <p class="assinatura-data">Data: ____/____/________</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="acoes-documento">
+                    <button id="btn-copiar" class="btn-copiar">📋 Copiar Relatório</button>
+                    <button id="btn-download" class="btn-download">💾 Download .txt</button>
+                </div>
+                <button id="btn-reiniciar" class="btn-reiniciar">Novo Briefing</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>FalarDev © 2026</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
